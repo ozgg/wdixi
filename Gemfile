@@ -9,7 +9,7 @@ gem 'importmap-rails'
 gem 'jbuilder'
 gem 'kamal', require: false
 gem 'kaminari', '~> 1.2'
-gem 'pg', '~> 1.1'
+gem 'pg', '~> 1.7'
 gem 'propshaft'
 gem 'puma', '>= 5.0'
 gem 'rails', '~> 8.1.3'
@@ -36,7 +36,7 @@ group :development, :test do
   gem 'rubocop-rake', '~> 0.7.1'
   gem 'rubocop-rspec', '~> 3.10'
   gem 'rubocop-rspec_rails', '~> 2.32'
-  gem 'shoulda-matchers', '~> 7.0'
+  gem 'shoulda-matchers', '~> 8.0'
 end
 
 group :development do

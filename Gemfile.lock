@@ -442,7 +442,7 @@ DEPENDENCIES
   rubocop-rails (~> 2.35)
   rubocop-rake (~> 0.7.1)
   rubocop-rspec (~> 3.10)
-  rubocop-rspec_rails (~> 2.32)
+  rubocop-rspec_rails (~> 2.33)
   shoulda-matchers (~> 8.0)
   solid_cable
   solid_cache

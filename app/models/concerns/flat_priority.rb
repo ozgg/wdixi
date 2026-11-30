@@ -11,7 +11,7 @@ module FlatPriority
     after_initialize :set_next_priority
     before_validation :normalize_priority
 
-    scope :ordered_by_priority, -> { order('priority asc, id asc') }
+    scope :ordered_by_priority, -> { order(:priority, :id) }
 
     def self.priority_range
       (1..32_767)
@@ -22,7 +22,7 @@ module FlatPriority
   def change_priority(delta)
     swap_priority_with_adjacent(priority + delta)
 
-    self.class.ordered_by_priority.map { |e| [e.id, e.priority] }.to_h
+    self.class.ordered_by_priority.to_h { |e| [e.id, e.priority] }
   end
 
   protected
@@ -30,9 +30,7 @@ module FlatPriority
   # @param [Integer] new_priority
   def swap_priority_with_adjacent(new_priority)
     adjacent = self.class.find_by(priority: new_priority)
-    if adjacent.is_a?(self.class) && (adjacent.id != id)
-      adjacent.update!(priority: priority)
-    end
+    adjacent.update!(priority:) if adjacent.is_a?(self.class) && (adjacent.id != id)
     update!(priority: new_priority)
   end
 

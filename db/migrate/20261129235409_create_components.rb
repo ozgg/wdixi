@@ -2,6 +2,7 @@
 
 # Create table for Component model
 class CreateComponents < ActiveRecord::Migration[8.1]
+  # rubocop:disable-next Metrics/MethodLength
   def change
     create_table :components, comment: 'Project components' do |t|
       t.string :slug,

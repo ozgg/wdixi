@@ -1,0 +1,5 @@
+ru:
+  attributes:
+    created_at: "Время создания"
+    name: "Название"
+    updated_at: "Время изменения"

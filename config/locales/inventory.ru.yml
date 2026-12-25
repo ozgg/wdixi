@@ -1,0 +1,17 @@
+ru:
+  activerecord:
+    models:
+      inventory_item: "Предмет"
+      inventory_move: "Перемещение предмета"
+    attributes:
+      item: "Предмет"
+      item_id: "Предмет"
+      place: "Место"
+      place_id: "Место"
+    errors:
+      models:
+        inventory_move:
+          attributes:
+            place:
+              has_different_owner: "принадлежит другому пользователю"
+              is_not_place: "не является местом хранения"

@@ -6,7 +6,7 @@ RSpec.describe InventoryMove, type: :model do
   it { is_expected.to belong_to(:item) }
   it { is_expected.to belong_to(:place).optional }
 
-  context 'Place validation', :aggreate_errors do
+  context 'when validating Place', :aggregate_failures do
     let(:move) { build(:inventory_move) }
 
     it 'passes with correct values' do
